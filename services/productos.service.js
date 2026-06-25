@@ -1,91 +1,43 @@
-import pool from "../config/db.js";
+import * as modelProducto from "../models/producto.model.js";
+import * as archivos from "../utils/archivos.js";
+import * as archmulter from "../config/archmulter.js";
 
-// productos -> categorias -> detalle_pedidos
-// Muestra cada producto con su categoria y cuantas veces fue pedido
-
-export const getAll = function () {
+export const getAll = async function() {
     console.log("------------service productos.getAll------------");
-    return new Promise((resolve, reject) => {
-        pool.query(
-            "SELECT p.id_producto, p.nombre, p.precio, p.disponible, " +
-            "c.nombre AS categoria, c.descripcion AS categoria_descripcion, " +
-            "COUNT(dp.id_detalle) AS veces_pedido " +
-            "FROM productos p " +
-            "INNER JOIN categorias c ON p.id_categoria = c.id_categoria " +
-            "INNER JOIN detalle_pedidos dp ON p.id_producto = dp.id_producto " +
-            "GROUP BY p.id_producto, p.nombre, p.precio, p.disponible, c.nombre, c.descripcion " +
-            "ORDER BY veces_pedido DESC",
-            (err, results) => {
-                console.log(results);
-                if (err) reject(err);
-                else resolve(results);
-            }
-        );
-    });
+    const results= await modelProducto.getAll();
+    return results;
 };
 
-export const getById = function (id_producto) {
+export const getById = async function(idProducto) {
     console.log("------------service productos.getById------------");
-    return new Promise((resolve, reject) => {
-        pool.query(
-            "SELECT p.id_producto, p.nombre, p.precio, p.disponible, p.descripcion, " +
-            "c.nombre AS categoria, c.descripcion AS categoria_descripcion, " +
-            "COUNT(dp.id_detalle) AS veces_pedido " +
-            "FROM productos p " +
-            "INNER JOIN categorias c ON p.id_categoria = c.id_categoria " +
-            "INNER JOIN detalle_pedidos dp ON p.id_producto = dp.id_producto " +
-            "WHERE p.id_producto = ? " +
-            "GROUP BY p.id_producto, p.nombre, p.precio, p.disponible, p.descripcion, c.nombre, c.descripcion",
-            [id_producto],
-            (err, results) => {
-                console.log(results);
-                if (err) reject(err);
-                else resolve(results[0]);
-            }
-        );
-    });
+    const results= await modelProducto.getById(idProducto);
+    console.log("luego del modelProducto");
+    return results;
 };
 
-export const create = function (nombre, descripcion, precio, id_categoria) {
-    return new Promise((resolve, reject) => {
-        pool.query(
-            "INSERT INTO productos(nombre, descripcion, precio, id_categoria, disponible) " +
-            "VALUES(?, ?, ?, ?, true)",
-            [nombre, descripcion, precio, id_categoria],
-            (err, results) => {
-                console.log(results);
-                if (err) reject(err);
-                else resolve(results.insertId);
-            }
-        );
-    });
+export const create = async function(objProducto) {
+    const idProducto= await modelProducto.create(objProducto);
+    return idProducto;
 };
 
-export const update = function (id_producto, objProducto) {
-    return new Promise((resolve, reject) => {
-        pool.query(
-            "UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, id_categoria = ? " +
-            "WHERE id_producto = ?",
-            [objProducto.nombre, objProducto.descripcion, objProducto.precio, objProducto.id_categoria, id_producto],
-            (err, results) => {
-                console.log(results);
-                if (err) reject(err);
-                else resolve(results.affectedRows);
-            }
-        );
-    });
+export const update = async function(id_producto, objProducto) {
+    const results= await modelProducto.update(id_producto, objProducto);
+    return results;
 };
 
-export const deletes = function (id_producto) {
-    return new Promise((resolve, reject) => {
-        pool.query(
-            "UPDATE productos SET disponible = false WHERE id_producto = ?",
-            [id_producto],
-            (err, results) => {
-                console.log(results);
-                if (err) reject(err);
-                else resolve(results.affectedRows);
-            }
-        );
-    });
+export const deletes = async function(id_producto) {
+    const results= await modelProducto.deletes(id_producto);
+    return results;
+};
+
+export const uploadProducto = function(req, res) {
+    console.log("------------service------------");
+    archmulter.uploadProducto(req, res);
+};
+
+export const downloadImagen = async function(idProducto) {
+    console.log("------------service------------");
+    const results= await modelProducto.getById(idProducto);
+    console.log("luego del modelProducto: "+results[0].imagen_url);
+    return archivos.getArchivo(results[0].imagen_url);
 };
