@@ -1,22 +1,23 @@
 import express from "express";
 import * as cproductos from "../controllers/productos.controller.js";
+import * as mauth from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
 router.get("/", cproductos.getAll);
 
-router.post("/upload", cproductos.upload);
+router.post("/upload", mauth.authMiddleware(), cproductos.upload);
 
 router.get("/download/:id", cproductos.download);
 
 router.get("/:id", cproductos.getById);
 
-router.post("/", cproductos.create);
+router.post("/", mauth.authMiddleware(), cproductos.create);
 
-router.put("/:id", cproductos.update);
+router.put("/:id", mauth.authMiddleware(["admin"]), cproductos.update);
 
-router.patch("/:id", cproductos.update);
+router.patch("/:id", mauth.authMiddleware(), cproductos.update);
 
-router.delete("/:id", cproductos.deletes);
+router.delete("/:id", mauth.authMiddleware(), cproductos.deletes);
 
 export default router;
