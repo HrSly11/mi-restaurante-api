@@ -1,0 +1,327 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "RestauranteDelivery API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Modulo Seguridad",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@restaurante.pe\",\n    \"password\": \"12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/seguridad/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "seguridad", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refresh-token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"refreshToken\": \"<pega_aqui_tu_refresh_token>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/seguridad/refresh-token",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "seguridad", "refresh-token"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Modulo Productos",
+      "item": [
+        {
+          "name": "obtenerProductos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4001/api/v1/productos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "productos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "obtenerProductoXID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4001/api/v1/productos/3",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "productos", "3"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "registrarProducto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Ceviche Clasico\",\n    \"descripcion\": \"Ceviche de corvina con leche de tigre\",\n    \"precio\": 28.50,\n    \"id_categoria\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/productos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "productos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "actualizarProducto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Lomo Saltado Premium\",\n    \"descripcion\": \"Lomo fino saltado con papas y arroz\",\n    \"precio\": 35.00,\n    \"id_categoria\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/productos/3",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "productos", "3"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "eliminarProducto",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4001/api/v1/productos/3",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "productos", "3"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "subirImagenProducto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "archivo",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "idproducto",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/productos/upload",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "productos", "upload"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "descargarImagenProducto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4001/api/v1/productos/download/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "productos", "download", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Modulo Pedidos",
+      "item": [
+        {
+          "name": "obtenerPedidos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4001/api/v1/pedidos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "pedidos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "obtenerPedidoXID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4001/api/v1/pedidos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "pedidos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "registrarPedido",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"tipo\": \"delivery\",\n    \"id_cliente\": 1,\n    \"id_empleado\": 2,\n    \"notas\": \"Sin cebolla por favor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/pedidos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "pedidos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "actualizarPedido",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"estado\": \"en_preparacion\",\n    \"notas\": \"Pedido urgente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4001/api/v1/pedidos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "pedidos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cancelarPedido",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4001/api/v1/pedidos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4001",
+              "path": ["api", "v1", "pedidos", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
